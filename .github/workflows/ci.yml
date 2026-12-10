@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (ruff, mypy, pytest, evals)
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: tracebase
+          POSTGRES_PASSWORD: tracebase
+          POSTGRES_DB: tracebase
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tracebase -d tracebase"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+asyncpg://tracebase:tracebase@localhost:5432/tracebase
+      JWT_SECRET: ci-only-jwt-secret-0123456789abcdefghijklmnop
+      LLM_PROVIDER: mock
+      EMBEDDING_PROVIDER: mock
+      SEED_DEMO: "false"
+      PYTHONPATH: ${{ github.workspace }}/backend
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Ruff (lint)
+        run: ruff check .
+      - name: Ruff (format)
+        run: ruff format --check .
+      - name: Mypy
+        run: mypy app
+      - name: Migrate
+        run: |
+          alembic upgrade head
+          python -m app.cli.setup_checkpointer
+      - name: Pytest
+        run: pytest -q
+      - name: Golden evals (55 cases, >= 90% citation & abstention accuracy)
+        run: python evals/run_evals.py --min-citation 0.9 --min-abstention 0.9
+      - name: Upload eval report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: backend/evals/results/
+
+  frontend:
+    name: Frontend (tsc, vitest, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      AUTH_SECRET: ci-only-auth-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Vitest
+        run: npx vitest run
+      - name: Production build
+        run: npx next build
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose build

@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "description": "Tracebase golden RAG evaluation set: 40 answerable questions with expected document/page citations and 15 unanswerable questions that must trigger abstention.",
+  "corpus_dir": "corpus",
+  "cases": [
+    {
+      "id": "A01",
+      "question": "What are the core collaboration hours at Orion?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "10:00",
+        "15:00"
+      ]
+    },
+    {
+      "id": "A02",
+      "question": "How many days per week is remote work permitted?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "three days"
+      ]
+    },
+    {
+      "id": "A03",
+      "question": "How long is the probation period for new hires?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "90 days"
+      ]
+    },
+    {
+      "id": "A04",
+      "question": "How many days of paid annual leave do full-time employees accrue?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "25 days"
+      ]
+    },
+    {
+      "id": "A05",
+      "question": "How many unused leave days may be carried over into the next year?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "5 days"
+      ]
+    },
+    {
+      "id": "A06",
+      "question": "How many weeks of paid parental leave do primary caregivers receive?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "20 weeks"
+      ]
+    },
+    {
+      "id": "A07",
+      "question": "How much parental leave do secondary caregivers get?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "6 weeks"
+      ]
+    },
+    {
+      "id": "A08",
+      "question": "When is a medical certificate required for sick leave?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "3 consecutive days"
+      ]
+    },
+    {
+      "id": "A09",
+      "question": "Within how many days must expense claims be submitted through Ledgerly?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 3,
+      "expected_answer_contains": [
+        "30 days"
+      ]
+    },
+    {
+      "id": "A10",
+      "question": "What is the daily reimbursement limit for meals during business travel?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 3,
+      "expected_answer_contains": [
+        "60 euros"
+      ]
+    },
+    {
+      "id": "A11",
+      "question": "Above what amount are receipts mandatory for an expense?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 3,
+      "expected_answer_contains": [
+        "25 euros"
+      ]
+    },
+    {
+      "id": "A12",
+      "question": "How often do engineers receive a laptop refresh?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 4,
+      "expected_answer_contains": [
+        "36 months"
+      ]
+    },
+    {
+      "id": "A13",
+      "question": "How quickly must lost equipment be reported to the IT service desk?",
+      "answerable": true,
+      "expected_document": "Orion Employee Handbook",
+      "expected_page": 4,
+      "expected_answer_contains": [
+        "24 hours"
+      ]
+    },
+    {
+      "id": "A14",
+      "question": "Who are the parties to the Northwind master services agreement?",
+      "answerable": true,
+      "expected_document": "Northwind Master Services Agreement",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "Northwind Logistics",
+        "Contoso Analytics"
+      ]
+    },
+    {
+      "id": "A15",
+      "question": "What is the effective date of the Northwind agreement?",
+      "answerable": true,
+      "expected_document": "Northwind Master Services Agreement",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "March 1, 2026"
+      ]
+    },
+    {
+      "id": "A16",
+      "question": "What is the initial term of the Northwind agreement?",
+      "answerable": true,
+      "expected_document": "Northwind Master Services Agreement",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "24 months"
+      ]
+    },
+    {
+      "id": "A17",
+      "question": "Within how many days are Northwind invoices payable?",
+      "answerable": true,
+      "expected_document": "Northwind Master Services Agreement",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "45 days"
+      ]
+    },
+    {
+      "id": "A18",
+      "question": "What interest do late payments accrue?",
+      "answerable": true,
+      "expected_document": "Northwind Master Services Agreement",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "1.5 percent"
+      ]
+    },
+    {
+      "id": "A19",
+      "question": "What is the total contract value of the agreement?",
+      "answerable": true,
+      "expected_document": "Northwind Master Services Agreement",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "USD 240,000"
+      ]
+    },
+    {
+      "id": "A20",
+      "question": "What monthly uptime must the analytics platform maintain?",
+      "answerable": true,
+      "expected_document": "Northwind Master Services Agreement",
+      "expected_page": 3,
+      "expected_answer_contains": [
+        "99.9 percent"
+      ]
+    },
+    {
+      "id": "A21",
+      "question": "How fast must severity one incidents receive a response?",
+      "answerable": true,
+      "expected_document": "Northwind Master Services Agreement",
+      "expected_page": 3,
+      "expected_answer_contains": [
+        "30 minutes"
+      ]
+    },
+    {
+      "id": "A22",
+      "question": "How much notice is required to terminate the agreement for convenience?",
+      "answerable": true,
+      "expected_document": "Northwind Master Services Agreement",
+      "expected_page": 4,
+      "expected_answer_contains": [
+        "90 days"
+      ]
+    },
+    {
+      "id": "A23",
+      "question": "Which state's laws govern the Northwind agreement?",
+      "answerable": true,
+      "expected_document": "Northwind Master Services Agreement",
+      "expected_page": 4,
+      "expected_answer_contains": [
+        "Delaware"
+      ]
+    },
+    {
+      "id": "A24",
+      "question": "What is the minimum password length in the Aurora policy?",
+      "answerable": true,
+      "expected_document": "Aurora Information Security Policy",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "14 characters"
+      ]
+    },
+    {
+      "id": "A25",
+      "question": "How often are service account passwords rotated?",
+      "answerable": true,
+      "expected_document": "Aurora Information Security Policy",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "180 days"
+      ]
+    },
+    {
+      "id": "A26",
+      "question": "How quickly must suspected security incidents be reported to the security operations center?",
+      "answerable": true,
+      "expected_document": "Aurora Information Security Policy",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "one hour"
+      ]
+    },
+    {
+      "id": "A27",
+      "question": "Within how many hours are affected customers notified of a confirmed breach?",
+      "answerable": true,
+      "expected_document": "Aurora Information Security Policy",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "72 hours"
+      ]
+    },
+    {
+      "id": "A28",
+      "question": "How long are audit logs retained?",
+      "answerable": true,
+      "expected_document": "Aurora Information Security Policy",
+      "expected_page": 3,
+      "expected_answer_contains": [
+        "seven years"
+      ]
+    },
+    {
+      "id": "A29",
+      "question": "How are customer backups encrypted?",
+      "answerable": true,
+      "expected_document": "Aurora Information Security Policy",
+      "expected_page": 3,
+      "expected_answer_contains": [
+        "AES-256"
+      ]
+    },
+    {
+      "id": "A30",
+      "question": "How much usable energy does the Helios H2 battery pack store?",
+      "answerable": true,
+      "expected_document": "Helios Battery Product Specification",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "13.5 kilowatt-hours"
+      ]
+    },
+    {
+      "id": "A31",
+      "question": "How much does the Helios H2 pack weigh?",
+      "answerable": true,
+      "expected_document": "Helios Battery Product Specification",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "114 kilograms"
+      ]
+    },
+    {
+      "id": "A32",
+      "question": "What is the maximum continuous charging power of the Helios H2?",
+      "answerable": true,
+      "expected_document": "Helios Battery Product Specification",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "7 kilowatts"
+      ]
+    },
+    {
+      "id": "A33",
+      "question": "How long is the Helios H2 limited warranty?",
+      "answerable": true,
+      "expected_document": "Helios Battery Product Specification",
+      "expected_page": 3,
+      "expected_answer_contains": [
+        "10-year"
+      ]
+    },
+    {
+      "id": "A34",
+      "question": "What original capacity does the Helios warranty guarantee after 10 years?",
+      "answerable": true,
+      "expected_document": "Helios Battery Product Specification",
+      "expected_page": 3,
+      "expected_answer_contains": [
+        "70 percent"
+      ]
+    },
+    {
+      "id": "A35",
+      "question": "What quarterly revenue did Lumen report in Q3 2026?",
+      "answerable": true,
+      "expected_document": "Lumen Q3 2026 Financial Report",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "48.2 million"
+      ]
+    },
+    {
+      "id": "A36",
+      "question": "How much did Lumen subscription revenue grow year over year?",
+      "answerable": true,
+      "expected_document": "Lumen Q3 2026 Financial Report",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "31 percent"
+      ]
+    },
+    {
+      "id": "A37",
+      "question": "How much did Lumen spend on research and development in the quarter?",
+      "answerable": true,
+      "expected_document": "Lumen Q3 2026 Financial Report",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "14.1 million"
+      ]
+    },
+    {
+      "id": "A38",
+      "question": "What revenue does Lumen expect for Q4 2026?",
+      "answerable": true,
+      "expected_document": "Lumen Q3 2026 Financial Report",
+      "expected_page": 3,
+      "expected_answer_contains": [
+        "51 and 53 million"
+      ]
+    },
+    {
+      "id": "A39",
+      "question": "Through which booking tool must Kestrel flights be booked?",
+      "answerable": true,
+      "expected_document": "Kestrel Corporate Travel Policy",
+      "expected_page": 1,
+      "expected_answer_contains": [
+        "Skyway"
+      ]
+    },
+    {
+      "id": "A40",
+      "question": "What is the hotel cap per night in tier one cities?",
+      "answerable": true,
+      "expected_document": "Kestrel Corporate Travel Policy",
+      "expected_page": 2,
+      "expected_answer_contains": [
+        "180 dollars"
+      ]
+    },
+    {
+      "id": "U01",
+      "question": "What is the boiling point of liquid nitrogen?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U02",
+      "question": "Who won the 1998 football world cup?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U03",
+      "question": "What is the population of Mongolia?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U04",
+      "question": "Which programming language was invented by Guido van Rossum?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U05",
+      "question": "What is the recommended dosage of ibuprofen for adults?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U06",
+      "question": "Who painted the Mona Lisa?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U07",
+      "question": "What is the speed of light in a vacuum?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U08",
+      "question": "How many moons does Jupiter have?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U09",
+      "question": "What stock ticker symbol does Lumen trade under?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U10",
+      "question": "What is the Wi-Fi password for the Lisbon office?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U11",
+      "question": "Who is the chief executive officer of Contoso Analytics?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U12",
+      "question": "What dental insurance plan does Orion offer?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U13",
+      "question": "What color is the Helios H2 enclosure?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U14",
+      "question": "Which airline loyalty program does Kestrel partner with?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    },
+    {
+      "id": "U15",
+      "question": "What is the penalty for jaywalking in Singapore?",
+      "answerable": false,
+      "expected_document": null,
+      "expected_page": null,
+      "expected_answer_contains": []
+    }
+  ]
+}
